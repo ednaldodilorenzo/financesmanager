@@ -90,11 +90,13 @@ public class TransactionServiceImpl implements TransactionService {
     @Transactional
     public void createSplitedTransactions(TransactionDto.SplitedRequest dto, Long userId) {
         validateSplitedRequest(dto, userId);
-        var transaction = transactionSplitMapper.toTransaction(dto);
-        transaction.setId(new TransactionId(userId, transactionDao.nextId()));
         var account = accountDao.findById(new AccountId(userId, dto.accountId().value())).orElseThrow(
                 () -> new ApiException(ApiExceptionType.NOT_FOUND, "Account not found")
         );
+
+        var transaction = transactionSplitMapper.toTransaction(dto);
+        transaction.setId(new TransactionId(userId, transactionDao.nextId()));
+
 
         if (Character.valueOf('C').equals(account.getType())) {
             if (dto.paymentDate() == null) {
@@ -104,8 +106,15 @@ public class TransactionServiceImpl implements TransactionService {
             ZonedDateTime zonedDate = dto.paymentDate().atZone(ZoneId.of("UTC"));
             ZonedDateTime updatedDate = zonedDate.withDayOfMonth(account.getDueDay());
             transaction.setPaymentDate(updatedDate.toInstant());
+        } else {
+            transaction.setPaymentDate(dto.transactionDate());
         }
         transactionDao.save(transaction);
+
+        var requestedCategoryIds =
+                dto.splits().stream().map(t -> t.categoryId().value()).collect(Collectors.toSet());
+        validateMissingIds(requestedCategoryIds, "Category",
+                (idSet -> categoryDao.findExistingIdsByIdInAndUserId(idSet, userId)));
 
         var splitIds = transactionSplitDao.nextIds(dto.splits().size()).iterator();
         transactionSplitDao.saveAll(dto.splits().stream().map(split -> {
@@ -137,6 +146,8 @@ public class TransactionServiceImpl implements TransactionService {
             ZonedDateTime zonedDate = dto.paymentDate().atZone(ZoneId.of("UTC"));
             ZonedDateTime updatedDate = zonedDate.withDayOfMonth(account.getDueDay());
             transaction.setPaymentDate(updatedDate.toInstant());
+        } else {
+            transaction.setPaymentDate(dto.transactionDate());
         }
 
         // Splits left in this map after the loop were removed by the client

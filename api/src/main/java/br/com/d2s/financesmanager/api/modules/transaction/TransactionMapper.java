@@ -22,6 +22,6 @@ public interface TransactionMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "account", ignore = true)
     @Mapping(target = "splits", ignore = true)
-    @Mapping(target = "paymentDate", defaultExpression = "java(request.transactionDate())")
+    @Mapping(target = "paymentDate", ignore = true)
     void updateEntityFromDto(TransactionDto.SplitedRequest request, @MappingTarget Transaction transaction);
 }
