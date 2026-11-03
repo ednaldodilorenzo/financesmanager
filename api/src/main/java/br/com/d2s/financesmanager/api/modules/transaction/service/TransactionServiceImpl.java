@@ -117,7 +117,10 @@ public class TransactionServiceImpl implements TransactionService {
 
         // Splits left in this map after the loop were removed by the client
         var remainingSplits = transaction.getSplits().stream()
-                .collect(Collectors.toMap(s -> s.getId().getId(), Function.identity()));
+                .collect(Collectors.toMap(s -> {
+                    assert s.getId() != null;
+                    return s.getId().getId();
+                }, Function.identity()));
 
         long newSplitsCount = dto.splits().stream().filter(s -> s.id() == null).count();
         Iterator<Long> splitIds = newSplitsCount == 0

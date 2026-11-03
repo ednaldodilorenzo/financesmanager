@@ -3,7 +3,7 @@
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
       <div>
         <h1 class="h4 fw-bold mb-1">Relatórios</h1>
-        <p class="text-body-secondary small mb-0">Filtre seus lançamentos por período, descrição ou tags</p>
+        <p class="text-body-secondary small mb-0">Filtre seus lançamentos por período, descrição, tags ou categorias</p>
       </div>
       <button class="btn btn-outline-success" type="button" :disabled="!transactions.length" @click="exportToCSV"
         title="Exportar CSV">
@@ -39,7 +39,7 @@
           <div class="description-filter">
             <label class="form-label small fw-semibold mb-1" for="iptDescription">Descrição</label>
             <input id="iptDescription" v-model="description" class="form-control" type="text"
-              placeholder="Buscar pela descrição" />
+              placeholder="Buscar pela descrição" autocomplete="off" />
           </div>
 
           <div class="tag-filter">
@@ -49,6 +49,17 @@
                 label="Tags" 
                 id="iptTags"
                 name="value" />
+          </div>
+
+          <div class="category-filter">
+            <bootstrap-multi-select
+                v-model="categoryIds"
+                :options="categories"
+                label="Categorias"
+                id="iptCategories"
+                display-field="name"
+                value-field="id"
+                placeholder="Selecione as categorias" />
           </div>
 
           <button class="btn btn-primary px-3" type="submit">
@@ -115,9 +126,11 @@ import { computed, ref } from "vue";
 import { useToast } from "vue-toastification";
 import Calendar from "@/components/bootstrap-calendar.vue";
 import BootstrapSelectTag from "@/components/bootstrap-select-tag.vue";
+import BootstrapMultiSelect from "@/components/bootstrap-multi-select.vue";
 import SummaryData from "@/components/summary-data.vue";
 import transactionService from "./transaction.service";
 import tagService from "@/views/tag/tag.service";
+import categoryService from "@/views/category/category.service";
 import { useLoadingScreen } from "@/components/loading/useLoadingScreen";
 import { currencyBRL } from "@/components/filters/currency.filter";
 import { formatDateUTC } from "@/utils/date";
@@ -132,6 +145,8 @@ const startDate = ref("");
 const endDate = ref("");
 const description = ref("");
 const tags = ref([]);
+const categories = ref([]);
+const categoryIds = ref([]);
 // Title of the period that produced the current result, not of the pending filter.
 const periodTitle = ref("");
 
@@ -208,6 +223,7 @@ function buildParams() {
   }
   if (description.value.trim()) params.description = encodeURIComponent(description.value.trim());
   if (tags.value.length) params.tags = tags.value.map(encodeURIComponent).join(",");
+  if (categoryIds.value.length) params.categoryIds = categoryIds.value.join(",");
   return params;
 }
 
@@ -250,6 +266,15 @@ function exportToCSV() {
   URL.revokeObjectURL(link.href);
 }
 
+function loadCategories() {
+  categoryService
+    .findAll({ paginate: false })
+    .then((resp) => {
+      categories.value = [...resp].sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+    });
+}
+
+loadCategories();
 search();
 </script>
 
@@ -278,11 +303,17 @@ search();
   width: min(100%, 280px);
 }
 
-.tag-filter :deep(.container) {
+.category-filter {
+  width: min(100%, 280px);
+}
+
+.tag-filter :deep(.container),
+.category-filter :deep(.container) {
   padding: 0;
 }
 
-.tag-filter :deep(.form-label) {
+.tag-filter :deep(.form-label),
+.category-filter :deep(.form-label) {
   font-size: .875em;
   font-weight: 600;
   margin-bottom: .25rem;
@@ -331,7 +362,8 @@ search();
 
   .date-filter,
   .description-filter,
-  .tag-filter {
+  .tag-filter,
+  .category-filter {
     width: 100%;
   }
 

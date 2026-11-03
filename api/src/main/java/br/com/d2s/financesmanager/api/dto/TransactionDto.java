@@ -97,7 +97,8 @@ public class TransactionDto {
             Integer month,
             Integer year,
             String description,
-            List<String> tags
+            List<String> tags,
+            List<PublicId> categoryIds
     ){}
 
     public record SplitedRequest(

@@ -1,6 +1,7 @@
 package br.com.d2s.financesmanager.api.model;
 
 import br.com.d2s.financesmanager.api.dto.TransactionDto;
+import br.com.d2s.financesmanager.api.infra.publicid.PublicId;
 import jakarta.persistence.criteria.Expression;
 import jakarta.persistence.criteria.JoinType;
 import org.springframework.data.jpa.domain.Specification;
@@ -29,8 +30,7 @@ public final class TransactionSpecs {
                 LocalDate end = filter.month() != null ? start.plusMonths(1) : start.plusYears(1);
                 predicates.add(cb.greaterThanOrEqualTo(paymentDate, start.atStartOfDay(zone).toInstant()));
                 predicates.add(cb.lessThan(paymentDate, end.atStartOfDay(zone).toInstant()));
-            } else if (filter.month() != null)
-                predicates.add(cb.equal(cb.function("date_part", Integer.class, cb.literal("month"), paymentDate), filter.month()));
+            }
             if (filter.startDate() != null)
                 predicates.add(cb.greaterThanOrEqualTo(paymentDate, filter.startDate()));
             if (filter.endDate() != null)
@@ -40,6 +40,15 @@ public final class TransactionSpecs {
             if (filter.tags() != null && !filter.tags().isEmpty()) {
                 predicates.add(root.join("tags").in(filter.tags()));
                 query.distinct(true);
+            }
+            if (filter.categoryIds() != null && !filter.categoryIds().isEmpty()) {
+                predicates.add(
+                        root.get("categoryId")
+                                .in(filter
+                                        .categoryIds()
+                                        .stream()
+                                        .map(PublicId::value).toArray())
+                );
             }
             return cb.and(predicates.toArray(Predicate[]::new));
         };
