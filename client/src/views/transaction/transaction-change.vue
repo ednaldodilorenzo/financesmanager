@@ -67,15 +67,12 @@
         ></bootstrap-searcheable-select>
       </div>
       <div class="col-md-12" v-if="form.account?.type === 'C'">
-        <bootstrap-select
-          :options="creditCardDates"
-          required-message="Por favor selecione a fatura do pagamento"
-          :required="true"
-          key-field="monthYear"
-          value-field="description"
-          v-model="form.monthYear"
-          label="Fatura do Pagamento"
-        />
+        <bootstrap-input 
+          label="Fatura do Pagamento" 
+          id="paymentDate" 
+          v-model="form.paymentDate" 
+          type="month" 
+          class="form-control mb-3" />
       </div>
       <div class="col-md-12">
         <div class="d-flex flex-column gap-2">
@@ -226,6 +223,7 @@ const props = defineProps({
       transactionDate: formatDateUTC(new Date(), "yyyy-MM-dd"),
       account: null,
       monthYear: "",
+      paymentDate: "",
     }),
   },
 });
@@ -298,6 +296,9 @@ function getDependencies() {
             account: resp.account,
             transactionDate: formatDateUTC(resp.transactionDate, "yyyy-MM-dd"),
             monthYear: toMonthYear(resp.paymentDate),
+            paymentDate: resp.paymentDate
+              ? formatDateUTC(resp.paymentDate, "yyyy-MM")
+              : "",
             splits: resp.splits.map((split) => ({
               ...split,
               value: formatCurrency("" + split.value),
@@ -325,12 +326,11 @@ const signed = (value) => (expense.value ? -value : value);
 const onSubmit = async () => {
   if (!(await v$.value.$validate())) return;
 
-  const { monthYear, splits } = form.value;
+  const { paymentDate, splits } = form.value;
   const header = {
     accountId: form.value.account.id,
     transactionDate: new Date(form.value.transactionDate).toISOString(),
-    paymentMonth: parseInt(monthYear.substring(0, monthYear.indexOf("/"))),
-    paymentYear: parseInt(monthYear.substring(monthYear.indexOf("/") + 1)),
+    paymentDate: new Date(paymentDate).toISOString(),    
   };
   const toSplitPayload = (split) => ({
     id: split.id,

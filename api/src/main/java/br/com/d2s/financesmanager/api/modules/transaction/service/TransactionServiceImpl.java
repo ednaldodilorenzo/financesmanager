@@ -17,10 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.*;
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.YearMonth;
-import java.time.ZoneOffset;
+import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.function.Function;
@@ -114,6 +111,20 @@ public class TransactionServiceImpl implements TransactionService {
                 () -> new ApiException(ApiExceptionType.NOT_FOUND, "Transaction not found")
         );
         transactionMapper.updateEntityFromDto(dto, transaction);
+
+        var account = accountDao.findById(new AccountId(userId, dto.accountId().value())).orElseThrow(
+                () -> new ApiException(ApiExceptionType.NOT_FOUND, "Account not found")
+        );
+
+        if (Character.valueOf('C').equals(account.getType())) {
+            if (dto.paymentDate() == null) {
+                throw new ApiException(ApiExceptionType.BUSINESS_ERROR, "Payment date must be set for credit card " +
+                        "operations");
+            }
+            ZonedDateTime zonedDate = dto.paymentDate().atZone(ZoneId.of("UTC"));
+            ZonedDateTime updatedDate = zonedDate.withDayOfMonth(account.getDueDay());
+            transaction.setPaymentDate(updatedDate.toInstant());
+        }
 
         // Splits left in this map after the loop were removed by the client
         var remainingSplits = transaction.getSplits().stream()
