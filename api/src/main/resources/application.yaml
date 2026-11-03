@@ -34,6 +34,8 @@ spring:
         #generate_statistics: true
         default_schema: public
         #show_sql: true
+        #format_sql: true
+        #highlight_sql: true
         default_batch_fetch_size: 50
         jdbc.batch_size: 50
         order_inserts: true

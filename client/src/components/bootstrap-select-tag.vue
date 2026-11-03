@@ -75,7 +75,7 @@ const props = defineProps({
 
 let newTag = ref("");
 let tags = defineModel("modelValue");
-tags.value = [];
+if (!tags.value) tags.value = [];
 
 const filteredOptions = ref([]);
 const highlightedIndex = ref(-1);

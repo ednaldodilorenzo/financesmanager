@@ -79,6 +79,6 @@ public class TransactionController {
 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable PublicId id, @AuthenticationPrincipal Jwt jwt) {
-
+        transactionService.delete(id.value(), Long.parseLong(Objects.requireNonNull(jwt.getSubject())));
     }
 }

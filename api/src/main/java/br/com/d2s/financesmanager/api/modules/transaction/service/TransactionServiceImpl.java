@@ -92,6 +92,19 @@ public class TransactionServiceImpl implements TransactionService {
         validateSplitedRequest(dto, userId);
         var transaction = transactionSplitMapper.toTransaction(dto);
         transaction.setId(new TransactionId(userId, transactionDao.nextId()));
+        var account = accountDao.findById(new AccountId(userId, dto.accountId().value())).orElseThrow(
+                () -> new ApiException(ApiExceptionType.NOT_FOUND, "Account not found")
+        );
+
+        if (Character.valueOf('C').equals(account.getType())) {
+            if (dto.paymentDate() == null) {
+                throw new ApiException(ApiExceptionType.BUSINESS_ERROR, "Payment date must be set for credit card " +
+                        "operations");
+            }
+            ZonedDateTime zonedDate = dto.paymentDate().atZone(ZoneId.of("UTC"));
+            ZonedDateTime updatedDate = zonedDate.withDayOfMonth(account.getDueDay());
+            transaction.setPaymentDate(updatedDate.toInstant());
+        }
         transactionDao.save(transaction);
 
         var splitIds = transactionSplitDao.nextIds(dto.splits().size()).iterator();
@@ -199,7 +212,7 @@ public class TransactionServiceImpl implements TransactionService {
         );
 
         Instant fixedPaymentDate = null;
-        if (Objects.equals(account.getType(), 'C')) {
+        if (Character.valueOf('C').equals(account.getType())) {
             YearMonth ym = YearMonth.of(dto.paymentYear(), dto.paymentMonth());
             int day = Math.min(account.getDueDay(), ym.lengthOfMonth());
             fixedPaymentDate = ym.atDay(day).atStartOfDay(ZoneOffset.UTC).toInstant();

@@ -1,13 +1,11 @@
 package br.com.d2s.financesmanager.api.model;
 
-import br.com.d2s.financesmanager.api.dto.TransactionDto;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.Instant;
-import java.util.HashSet;
-import java.util.List;
+import java.util.LinkedHashSet;
 import java.util.Set;
 
 @Entity
@@ -40,5 +38,5 @@ public class Transaction extends AssignedIdEntity<TransactionId> {
     private Account account;
 
     @OneToMany(mappedBy = "transaction")
-    private List<TransactionSplit>  splits;
+    private Set<TransactionSplit> splits = new LinkedHashSet<>();
 }
