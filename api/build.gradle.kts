@@ -64,7 +64,7 @@ tasks.named<org.springframework.boot.gradle.tasks.run.BootRun>("bootRun") {
         val debugArgs = listOf("-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:$port")
 
         // Use the standard setter method compatible with the BootRun task type
-        setJvmArgs(debugArgs)
+        jvmArgs = debugArgs
     }
 }
 

@@ -180,7 +180,6 @@ import BootstrapSearcheableSelect from "@/components/bootstrap-searcheable-selec
 import BootstrapTextArea from "@/components/bootstrap-textarea.vue";
 import BootstrapModalScreen from "@/components/bootstrap-modal-screen.vue";
 import BootstrapSelectTag from "@/components/bootstrap-select-tag.vue";
-import BootstrapSelect from "@/components/bootstrap-select.vue";
 import { formatDateUTC, getAproximateMonths } from "@/utils/date";
 import categoryService from "@/views/category/category.service";
 import accountService from "@/views/account/account.service";
@@ -330,7 +329,7 @@ const onSubmit = async () => {
   const header = {
     accountId: form.value.account.id,
     transactionDate: new Date(form.value.transactionDate).toISOString(),
-    paymentDate: new Date(paymentDate).toISOString(),    
+    paymentDate: paymentDate ? new Date(paymentDate).toISOString() : new Date(form.value.transactionDate).toISOString(),
   };
   const toSplitPayload = (split) => ({
     id: split.id,

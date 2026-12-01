@@ -97,7 +97,6 @@ public class TransactionServiceImpl implements TransactionService {
         var transaction = transactionSplitMapper.toTransaction(dto);
         transaction.setId(new TransactionId(userId, transactionDao.nextId()));
 
-
         if (Character.valueOf('C').equals(account.getType())) {
             if (dto.paymentDate() == null) {
                 throw new ApiException(ApiExceptionType.BUSINESS_ERROR, "Payment date must be set for credit card " +
