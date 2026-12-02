@@ -1,0 +1,5 @@
+[
+  { "name": "Salário", "type": "R", "total": 500000, "planned": 6000000, "accumulated": 5500000 },
+  { "name": "Mercado", "type": "D", "total": -25050, "planned": -1200000, "accumulated": -1100000 },
+  { "name": "Tesouro Direto", "type": "I", "total": -100000, "planned": -1200000, "accumulated": -1000000 }
+]

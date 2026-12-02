@@ -1,0 +1,46 @@
+[
+  {
+    "id": "tx1",
+    "transactionId": "tx1",
+    "description": "Salário Novembro",
+    "value": 500000,
+    "paymentDate": "2026-11-05T00:00:00Z",
+    "transactionDate": "2026-11-05T00:00:00Z",
+    "detail": "",
+    "category": { "id": "c1", "name": "Salário", "type": "R" },
+    "account": { "id": "a1", "name": "Banco do Brasil", "type": "A", "dueDay": null }
+  },
+  {
+    "id": "tx2",
+    "transactionId": "tx2",
+    "description": "Supermercado",
+    "value": -25050,
+    "paymentDate": "2026-11-10T00:00:00Z",
+    "transactionDate": "2026-11-10T00:00:00Z",
+    "detail": "",
+    "category": { "id": "c2", "name": "Mercado", "type": "D" },
+    "account": { "id": "a1", "name": "Banco do Brasil", "type": "A", "dueDay": null }
+  },
+  {
+    "id": "tx3",
+    "transactionId": "tx3",
+    "description": "Restaurante",
+    "value": -8990,
+    "paymentDate": "2026-11-10T00:00:00Z",
+    "transactionDate": "2026-10-28T00:00:00Z",
+    "detail": "",
+    "category": { "id": "c3", "name": "Alimentação", "type": "D" },
+    "account": { "id": "a2", "name": "Cartão C6", "type": "C", "dueDay": 10 }
+  },
+  {
+    "id": "tx4",
+    "transactionId": "tx4",
+    "description": "Aporte Tesouro",
+    "value": -100000,
+    "paymentDate": "2026-11-12T00:00:00Z",
+    "transactionDate": "2026-11-12T00:00:00Z",
+    "detail": "",
+    "category": { "id": "c4", "name": "Tesouro Direto", "type": "I" },
+    "account": { "id": "a1", "name": "Banco do Brasil", "type": "A", "dueDay": null }
+  }
+]

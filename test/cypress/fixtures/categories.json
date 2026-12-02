@@ -1,0 +1,7 @@
+[
+  { "id": "c1", "name": "Salário", "type": "R" },
+  { "id": "c2", "name": "Mercado", "type": "D" },
+  { "id": "c3", "name": "Alimentação", "type": "D" },
+  { "id": "c4", "name": "Tesouro Direto", "type": "I" },
+  { "id": "c5", "name": "Freelance", "type": "R" }
+]

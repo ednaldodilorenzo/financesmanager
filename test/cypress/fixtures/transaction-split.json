@@ -1,0 +1,17 @@
+{
+  "id": "tx2",
+  "value": -25050,
+  "paymentDate": "2026-11-10T00:00:00Z",
+  "transactionDate": "2026-11-10T00:00:00Z",
+  "account": { "id": "a1", "name": "Banco do Brasil", "type": "A", "dueDay": null },
+  "splits": [
+    {
+      "id": "s1",
+      "description": "Supermercado",
+      "category": { "id": "c2", "name": "Mercado", "type": "D" },
+      "value": -25050,
+      "detail": "Compra do mês",
+      "tags": [{ "tag": "mercado" }]
+    }
+  ]
+}

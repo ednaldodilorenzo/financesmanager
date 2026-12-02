@@ -191,12 +191,6 @@ import { useToast } from "vue-toastification";
 import { formatCurrency } from "@/utils/numbers";
 
 const toast = useToast();
-let creditCardDates = ref(
-  getAproximateMonths(new Date()).map((item) => ({
-    ...item,
-    monthYear: `${item.month}/${item.year}`,
-  }))
-);
 
 // This is done because this component is loaded from another app.
 const vCurrency = CurrencyDirective;
@@ -242,7 +236,6 @@ const totalValue = computed(() =>
 const rules = computed(() => ({
   transactionDate: { required },
   account: { required },
-  monthYear: { required: requiredIf(() => form.value.account?.type === "C") },
   splits: {
     required,
     $each: helpers.forEach({
@@ -263,13 +256,6 @@ function addSplit() {
 
 function removeSplit(index) {
   form.value.splits.splice(index, 1);
-}
-
-function onTransactionChange(event) {
-  creditCardDates.value = getAproximateMonths(new Date()).map((item) => ({
-    ...item,
-    monthYear: `${item.month}/${item.year}`,
-  }));
 }
 
 function toMonthYear(date) {
@@ -323,13 +309,16 @@ const searchTags = (filter) => {
 const signed = (value) => (expense.value ? -value : value);
 
 const onSubmit = async () => {
-  if (!(await v$.value.$validate())) return;
+  
+
+  if (!(await v$.value.$validate())) return;  
 
   const { paymentDate, splits } = form.value;
+  
   const header = {
     accountId: form.value.account.id,
     transactionDate: new Date(form.value.transactionDate).toISOString(),
-    paymentDate: paymentDate ? new Date(paymentDate).toISOString() : new Date(form.value.transactionDate).toISOString(),
+    ...(paymentDate && { paymentDate: new Date(paymentDate).toISOString() }),
   };
   const toSplitPayload = (split) => ({
     id: split.id,

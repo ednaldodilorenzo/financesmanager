@@ -1,0 +1,5 @@
+[
+  { "id": "a1", "name": "Banco do Brasil", "type": "A", "dueDay": null },
+  { "id": "a2", "name": "Cartão C6", "type": "C", "dueDay": 10 },
+  { "id": "a3", "name": "Carteira", "type": "D", "dueDay": null }
+]

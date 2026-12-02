@@ -1,0 +1,32 @@
+[
+  {
+    "categoryId": null,
+    "accountId": "a1",
+    "description": "Padaria Pão Quente",
+    "value": -1590,
+    "paymentDate": "2026-11-03T00:00:00Z",
+    "transactionDate": "2026-11-03T00:00:00Z",
+    "duplicated": false,
+    "detail": null
+  },
+  {
+    "categoryId": "c2",
+    "accountId": "a1",
+    "description": "Supermercado",
+    "value": -25050,
+    "paymentDate": "2026-11-10T00:00:00Z",
+    "transactionDate": "2026-11-10T00:00:00Z",
+    "duplicated": true,
+    "detail": null
+  },
+  {
+    "categoryId": "c1",
+    "accountId": "a1",
+    "description": "Salário Novembro",
+    "value": 500000,
+    "paymentDate": "2026-11-05T00:00:00Z",
+    "transactionDate": "2026-11-05T00:00:00Z",
+    "duplicated": false,
+    "detail": null
+  }
+]

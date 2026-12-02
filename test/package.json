@@ -1,19 +1,27 @@
 {
-  "name": "test",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "financesmanager-e2e",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Testes end-to-end (Cypress + Cucumber) do Finance Manager",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "cy:open": "cypress open --e2e",
+    "cy:run": "cypress run --e2e --browser chrome",
+    "test": "cypress run --e2e --browser chrome",
+    "test:bugs": "cypress run --e2e --browser chrome --expose tags=@bug"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "devDependencies": {
-    "cypress": "^13.7.2",
-    "cypress-cucumber-preprocessor": "^4.3.1"
+    "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
+    "cypress": "^16.5.0",
+    "esbuild": "^0.28.2"
   },
   "cypress-cucumber-preprocessor": {
-    "nonGlobalStepDefinitions": true
+    "stepDefinitions": "cypress/support/step_definitions/**/*.js",
+    "filterSpecs": true,
+    "omitFiltered": true,
+    "html": {
+      "enabled": true,
+      "output": "cypress/reports/cucumber-report.html"
+    }
   }
 }

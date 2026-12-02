@@ -1,0 +1,8 @@
+[
+  { "month": 10, "year": 2026, "total": 480000, "type": "R" },
+  { "month": 11, "year": 2026, "total": 500000, "type": "R" },
+  { "month": 10, "year": 2026, "total": -310000, "type": "D" },
+  { "month": 11, "year": 2026, "total": -34040, "type": "D" },
+  { "month": 10, "year": 2026, "total": -100000, "type": "I" },
+  { "month": 11, "year": 2026, "total": -100000, "type": "I" }
+]

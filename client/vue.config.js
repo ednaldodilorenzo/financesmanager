@@ -11,6 +11,9 @@ module.exports = defineConfig({
 module.exports = {
   devServer: {
     proxy: "http://app:8080",
+    // Permite o acesso pelo nome do serviço na rede do docker compose
+    // (ex.: Cypress no serviço e2e usando http://client:8080).
+    allowedHosts: ["client"],
   },
   configureWebpack: {
     devtool: "source-map",

@@ -33,6 +33,12 @@ services:
       dockerfile: Dockerfile-dev
     ports:
       - "8180:8080"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8080/login').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 60s    
     volumes:
       - ./client:/app
       - /app/node_modules
@@ -44,6 +50,21 @@ services:
   db:
     ports:
       - "5432:5432"
+
+  e2e:
+    profiles: ["test"]
+    build:
+      context: ./test
+    environment:
+      FRONTEND_URL: http://client:8080
+      API_URL: http://app:8080
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@exemplo.com}
+      ADMIN_SENHA: ${ADMIN_SENHA:-Admin@123}
+    shm_size: 1gb # memória compartilhada do navegador (o padrão de 64 MB pode travar o Chrome)
+    volumes:
+      - ./test:/e2e # specs e step definitions; reports/ e screenshots/ voltam para o host
+      - /e2e/node_modules # mantém o node_modules instalado na imagem
+    
 
 volumes:
   postgres_data:
